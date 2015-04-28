@@ -15,20 +15,20 @@ Currently, this is in experiment state, so may change frequently.
   I decided to modify jade-php itself to support only latest version of jade(1.9.2).
 
 ## new feature
-* Php often uses the style of  
+* Php often uses the format of  
 
         <tagname <?php get_attribute_string(); ?>>
   but jade(and of cource so is jade-php) only support the form of   
 
         tagname(attributename=value)
 
-  style, you need to specify "attributename=", so the style of  
+  , you need to specify "attributename=", so the style of  
 
         tagname("<?php get_attribute_string() ?>")
   is invalid, only  
 
         tagname(attributename="<?php get_attribute_value(); ?>")
-  style was acceptable.
+  format was acceptable.
 
   I thought if the first style can be produceable, it may be very convenient, so I added "pseudo attribute" feature like:  
 
@@ -41,6 +41,25 @@ Currently, this is in experiment state, so may change frequently.
   (and "__pairstrip" is also).  
   You need to set 'usestrip' option to true in Gruntfile to use this pseudo attribute name feature.  
 
+  (I think the name "__pairstrip" is too long, I'm looking for alternative idea just now)  
+
+* <?php echo ...?> , I don't need 'echo'.  
+
+        tagname(attr!=some_php_function())
+
+  produces:  
+
+        <tagname attr="<?php echo some_php_function();?>">
+
+  if you don't need 'echo', you can specify prefix '-'.
+
+        tagname(attr!=-some_php_function())
+
+  produces:
+
+        <tagname attr="<?php some_php_function();?>">
+
+  
 ## how to use
 If you use the build system other than Grunt, I'm sorry but this is not for you.
 #### installation(I have no plan to issue the pull request just now, so you need to do the following chores)
@@ -195,6 +214,55 @@ Gruntfile.js sample
           <div __list="<?php echo $list; ?>"></div>
         </li>
         <?php endforeach ?></body></html>
+
+### * may be able to be used with Wordpress
+
+   ./headerfooter.jade  
+
+        doctype
+        html(__pairstrip!=-language_attributes(), class="no-js")
+          head
+            meta(charset!=-bloginfo('charset'))
+            meta(name="viewport", content="width=device-width")
+            link(rel="pingback", href!=-bloginfo( 'pingback_url'))
+            // test if IE9
+            <!--[if lt IE 9]>
+            script(src!="<?php echo esc_url( get_template_directory_uri() );?>/js/html5.js")
+            // end of test
+            <![endif]-->
+            script function(){document.documentElement.className='js'})();
+            title
+              - wp_title('|', true, 'right')
+            - wp_head()
+          body
+            div
+              // marker for splitter tool.
+            div
+
+   ./headerfooter.php  
+
+        <!DOCTYPE html>
+        <html <?php language_attributes(); ?>  class="no-js">
+          <head>
+            <meta charset="<?php bloginfo('charset'); ?>">
+            <meta name="viewport" content="width=device-width">
+            <link rel="pingback" href="<?php bloginfo( 'pingback_url'); ?>">
+            <!-- test if IE9--><!--[if lt IE 9]>
+            <script src="<?php echo esc_url( get_template_directory_uri() );?>/js/html5.js"></script>
+            <!-- end of test--><![endif]-->
+            <script>function(){document.documentElement.className='js'})();</script>
+            <title>
+              <?php wp_title('|', true, 'right') ?>
+            </title>
+            <?php wp_head() ?>
+          </head>
+          <body>
+            <div>
+              <!-- marker for splitter tool.-->
+            </div>
+            <div></div>
+          </body>
+        </html>
 
 ## bugs and problems
 * When using jade-php with grunt-contrib-jade, there is no way to check the version mismatch.

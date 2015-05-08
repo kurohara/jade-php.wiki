@@ -62,11 +62,12 @@ Currently, this is in experiment state, so may change frequently.
   
 ## how to use
 If you use the build system other than Grunt, I'm sorry but this is not for you.
-#### installation(I have no plan to issue the pull request just now, so you need to do the following chores)
+#### installation
 
-1. checkout my fork of jade-php and grunt-contrib-jade from github into node_modules folder of yours.  
-   Then do "npm install" to install dependencies.  
-   If your workind directory is organized like:  
+___Please install 'jade-php' and 'grunt-contrib-jade' from github, not from npm repository.___  
+
+1. Install my fork of jade-php and grunt-contrib-jade into your working directory from github.  
+   If your working directory looks like,   
 
         +-your_working_directory
             |
@@ -76,24 +77,17 @@ If you use the build system other than Grunt, I'm sorry but this is not for you.
             |
             +- node_modules
 
-   you should checkout modules described above under the node_modules folder.
+   you can install my fork of jade-php from github by doing, 
 
-   You are now under the node_modules directory.  
+        npm install [--save-dev] kurohara/jade-php
 
-        git clone https://github.com/kurohara/jade-php
-        cd jade-php
-        npm install
+   and as same as for grunt-contrib-jade,    
 
-   You got back to the directory 'your_working_directory/node_modules', not 'your_working_directory/node_modules/jade-php/node_modules'.
+        npm install [--save-dev] kurohara/grunt-contrib-jade
 
-        git clone https://github.com/kurohara/grunt-contrib-jade
-        cd grunt-contrib-jade
-        npm install
+   Additionally, you need to install jade on top of your working directory.  
 
-    You got back to the directory 'your_working_directory', then install jade, :  
-
-        npm install jade --save-dev
-
+        npm install [--save-dev] jade
 
 #### Gruntfile
 Gruntfile.js sample  

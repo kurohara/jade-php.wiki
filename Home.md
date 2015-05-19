@@ -1,5 +1,9 @@
 # jade-php experiment
 
+**_This project is now closing, because of my modification became too large, I'm moving the result of this to new project([jade4php](https://github.com/kurohara/jade4php), [grunt-jade-mod](https://github.com/kurohara/grunt-jade-mod), [jade-mod-cli](https://github.com/kurohara/jade-mod-cli)), please refer to there if interested in._**
+
+***
+
 this repository(https://github.com/kurohara/jade-php) is a fork of well known jade-php project(https://github.com/viniwrubleski/jade-php).  
 I'm working for this just for my website construction, so if jade and jade-php become inconvenient for my site, I may quit working for this repository.
 

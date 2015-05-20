@@ -1,6 +1,6 @@
 # jade-php experiment
 
-**_This project is now closing, because of my modification became too large, I'm moving the result of this to new project([jade4php](https://github.com/kurohara/jade4php), [grunt-jade-mod](https://github.com/kurohara/grunt-jade-mod), [jade-mod-cli](https://github.com/kurohara/jade-mod-cli)), please refer to there if interested in._**
+**_This project is now closing, because of my modification became too large, I'm moving the result of this to new project([phpjade](https://github.com/kurohara/phpjade), [grunt-jade-mod](https://github.com/kurohara/grunt-jade-mod), [jade-mod-cli](https://github.com/kurohara/jade-mod-cli)), please refer to there if interested in._**
 
 ***
 
